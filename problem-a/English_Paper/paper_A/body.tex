@@ -1,0 +1,284 @@
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+
+This paper develops one physically consistent processing chain for all three tasks in Problem A. The key difficulty is that the waveform is sampled in the second Nyquist zone. For a physical delay $\tau$, the positive digital spectrum therefore carries the phase factor $\exp\{+j2\pi(f_s-f_D)\tau\}$, rather than the first-Nyquist expression. We use this relation for record synchronization and coherent focusing. Ten empty-scene groups are combined into a background template. A narrow, regularized template fit suppresses the direct wave, while ten known-distance metal-plate groups estimate the relative response of all 63 receiving channels after bistatic geometric correction.
+
+The group-level evaluation split contains ten metal-plate groups and ten wall groups. The resulting mean absolute ranging errors are $0.386$ cm and $0.293$ cm, with squared Pearson correlations $r^2=0.998939$ and $0.999893$, respectively. For the wall scan, a bounded distance-dependent gain increases the rear-wall-to-background contrast in the shadow region from $4.21$ to $7.07$ dB. Robust ridge fitting gives the front wall as $y=0.1915x+36.37$ cm and the rear wall as $y=-0.0284x+205.86$ cm. A three-dimensional coherent reconstruction locates the metal pillar at $(28.9,145.6,47.1)$ cm and the metal shovel at $(96.5,78.6,42.8)$ cm in the adopted coordinate system.
+
+\textbf{Keywords:} linear frequency modulation; bandpass sampling; channel calibration; coherent back-projection; radar imaging.
+
+\clearpage
+\tableofcontents
+\clearpage
+\section{Problem interpretation and contributions}
+
+The supplied system contains one transmitting Vivaldi antenna and 63 receiving antennas arranged on an eight-row staggered planar array supplied in the competition kit [1]. Each measurement group contains one file for each array row. The ranging data provide empty-scene, metal-plate, and wall groups with known distances. The imaging data move the array in 5 cm steps along $x$ while keeping the array parallel to the $yOz$ plane.
+
+The three tasks are coupled. The timing convention used in record alignment must be the same convention used in channel calibration and back-projection. We therefore use one pipeline:
+\begin{enumerate}
+\item decode and coherently average synchronized packets and waveform periods;
+\item estimate the physical second-Nyquist-zone time shift for every record;
+\item construct an empty-scene template and suppress the direct wave;
+\item calibrate relative channel delay, amplitude, and residual phase with known planar reflectors;
+\item use the calibrated analytic pulse-compressed echoes for ranging and two- or three-dimensional coherent back-projection.
+\end{enumerate}
+
+The main contributions are a bandpass-aware synchronization law, a leakage-controlled direct-wave subtraction, a group-level ranging evaluation, and a three-dimensional reconstruction that uses all 63 receive channels rather than a single representative trace.
+
+\section{Data, geometry, and assumptions}
+
+\subsection{Records and preprocessing}
+
+The binary packet format is decoded according to the supplied reader. A valid sampling packet has the magic number 963072 and type 102. The sample payload is reshaped into an $8\times N$ matrix because samples are interleaved across eight row antennas. Within a group, all packets and all complete 4000-sample chirp periods are averaged. All 3,129 packets contain 16,000 samples. The eight rows have identical counter sequences in 107 of the 110 complete groups. In the other three groups they share the same prefix, with one extra trailing packet in some rows. Each row is averaged over its available packets.
+
+The ranging set contains 10 empty-scene groups, 20 metal-plate groups, and 20 wall groups. After sorting by the reported distance, alternating groups are assigned to calibration and evaluation. This gives 10 calibration and 10 group-level evaluation groups for each reflector type. The wall imaging set has 33 complete scans at $x_j=-20+5(j-1)$ cm. The metal-target set has 27 complete scans at $x_j=5(j-1)$ cm. One zero-byte residual file at the end of the metal-target directory is excluded.
+
+\subsection{Array coordinates}
+
+The transmitter is at physical row 4, column 8, with height $54.5$ cm. Row heights from top to bottom are
+\[
+75.5,\ 68.5,\ 61.5,\ 54.5,\ 47.5,\ 40.5,\ 33.5,\ 26.5\ \text{cm}.
+\]
+Adjacent physical columns are separated by $3.5$ cm, while adjacent antennas in one row are separated by $7$ cm. We place the array plane at $y=0$ and the scene at positive $y$. For physical column $q$, the signed local offset from the transmitter is
+\[
+\Delta x(q)=(8-q)\times 3.5\ \text{cm}.
+\]
+Using the opposite sign reduces the measured fourth-moment focusing score of the wall image from $6.05$ to $4.12$. We therefore retain the sign above.
+
+The model uses a constant propagation speed $c=2.99792458\times10^{10}$ cm/s. The constant offsets estimated from the calibration splits are treated as effective antenna phase-center and reflector-model corrections. They are not interpreted as independently surveyed physical distances.
+
+\section{Common signal model}
+
+The digital sampling rate is $f_s=4$ GHz, the chirp length is $N_p=4000$ samples, and $T_s=1/f_s$. The digital reference chirp is
+\[
+s[n]=30000\,w[n]\cos\left(2\pi\left(f_{\rm start}nT_s+\frac{K}{2}(nT_s)^2\right)\right),
+\]
+where $f_{\rm start}=0.3$ GHz, $f_{\rm stop}=1.7$ GHz, $K=(f_{\rm stop}-f_{\rm start})/(N_pT_s)$, and $w[n]$ is the Hamming window.
+
+The physical signal is the second-Nyquist-zone image [2] with instantaneous frequency $f_R=f_s-f_D$. For a single arrival with complex coefficient $a$, the positive digital spectrum is
+\begin{equation}
+X(f_D)=aS(f_D)\exp\left(+j2\pi(f_s-f_D)\tau\right).
+\label{eq:nyquist}
+\end{equation}
+The envelope is delayed by $\tau$, while the phase has the constant carrier term $\exp(+j2\pi f_s\tau)$. This gives two processing rules. A record offset $\Delta t$ is removed by multiplying its spectrum by $\exp[-j2\pi(f_s-f_D)\Delta t]$. After interpolation in the pulse-compressed domain, a bistatic sample at delay $\tau$ is focused with $\exp(-j2\pi f_s\tau)$.
+
+The exact rule is important. On an empty-scene record whose start phase differs substantially from the reference, ordinary first-Nyquist alignment gives a relative spectral error of $63.33\%$, while the physical-frequency correction gives $10.93\%$.
+
+\section{Problem 1: channel calibration and ranging}
+
+\subsection{Direct-wave template and suppression}
+
+Let $X_i$ denote the synchronized spectrum of receiver $i$ and $E_i$ the empty-scene template. Both are pulse-compressed with the reference chirp. In a $\pm4$-sample window around the empty-scene direct-wave peak, we fit
+\begin{equation}
+Y_i=X_i-a_iE_i-b_i\left[-j2\pi(f_s-f_D)T_sE_i\right].
+\label{eq:direct}
+\end{equation}
+The two coefficients are obtained by regularized least squares after splitting complex values into real and imaginary parts. They are clipped to avoid an unstable correction in weak channels. The fitting window is deliberately narrow so that later reflector responses are not absorbed by the background model.
+
+The mean direct-wave-window suppression is $11.16$ dB for metal-plate groups and $10.66$ dB for wall groups. The representative traces are shown in Fig.~\ref{fig:direct}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig_q1_2_direct_wave.png}
+\caption{Pulse-compressed magnitude before and after direct-wave subtraction for one metal-plate group and one wall group.}
+\label{fig:direct}
+\end{figure}
+
+\subsection{Relative channel response}
+
+For a planar reflector at perpendicular distance $d$, the bistatic path for receiver $i$ is
+\begin{equation}
+R_i(d)=\sqrt{b_i^2+4d^2},
+\label{eq:path}
+\end{equation}
+where $b_i$ is the transmitter-receiver separation. In each calibration group, the reflector echo is gated in the pulse-compressed trace and transformed back to frequency. Relative to the reference channel, we remove the path difference and compensate the inverse-path amplitude ratio. The channel response is represented as
+\begin{equation}
+H_i(f_D)=G_i(f_D)\exp\left[j\left(2\pi f_R\Delta\tau_i+\psi_i(f_D)\right)\right].
+\label{eq:channel}
+\end{equation}
+The delay term is fitted from the weighted phase slope, while the amplitude and residual phase are smoothed over the working band. A Tikhonov denominator limits inverse-filter amplification.
+
+If $T_{mi}$ is the gated spectrum of calibration group $m$ and $r$ denotes the reference at row 4, physical column 6, define $U_{mi}=T_{mi}(R_i/R_r)\exp[-j2\pi f_R(R_i-R_r)/c]$. At each frequency the least-squares estimate and its regularized inverse are
+\begin{equation}
+\widehat H_i=\frac{\sum_m U_{mi} T_{mr}^*}{\sum_m |T_{mr}|^2},\qquad C_i=W\frac{\widehat H_i^*}{|\widehat H_i|^2+\lambda_i}.
+\end{equation}
+Here $W$ tapers the working band and $\lambda_i$ is one percent of the squared median fitted amplitude for that receiver. The appendix reports all channel summaries. Subtraction in Eq.~\eqref{eq:direct} is performed in the native channel scale. Applying the same linear correction to both the measurement and its fitted background gives $C_i X_i-C_i(X_i-Y_i)=C_i Y_i$.
+
+The 63 effective delay differences range from $-0.218$ to $+0.143$ ns. The band-mean amplitude ratios range from $0.407$ to $1.075$. On the held-out metal groups, the mean real normalized complex correlation with the reference channel increases from $0.0902$ to $0.8777$, while the across-channel timing spread decreases from $0.1245$ to $0.0740$ ns. Figure~\ref{fig:calibration} gives a representative comparison.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig_q1_1_calibration.png}
+\caption{Representative channel calibration. The four panels compare the pulse-compressed waveform, envelope, amplitude response, and residual phase.}
+\label{fig:calibration}
+\end{figure}
+
+\subsection{Bistatic range focusing}
+
+For a trial distance $d$, the calibrated spectrum of every receiver is evaluated at the delay predicted by Eq.~\eqref{eq:path}. With receiver weights
+\[
+w_i=\frac{1}{1+(b_i/25)^2},
+\]
+the coherent range score is
+\begin{equation}
+P(d)=\left|\sum_i w_i\sum_{f_D\in\mathcal B}Y_i^{\rm cal}(f_D)S^*(f_D)\exp[-j2\pi f_R\tau_i(d)]\right|.
+\label{eq:range}
+\end{equation}
+With the hardware delays referred to receiver $r$, $\tau_i(d)=[R_i(d)-b_r]/c$ after shifting the direct peak to the time origin. The search grid has spacing $0.2$ cm, followed by parabolic interpolation. The metal and wall calibration splits give effective offsets of $3.883$ cm and $4.603$ cm.
+
+\begin{table}[htbp]
+\centering
+\caption{Held-out ranging performance.}
+\begin{tabular}{lrrrr}
+\toprule
+Reflector & MAE (cm) & RMSE (cm) & Max error (cm) & $r^2$\\
+\midrule
+Metal plate & 0.386 & 0.520 & 1.110 & 0.998939\\
+Wall & 0.293 & 0.376 & 0.721 & 0.999893\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The nominal two-way resolution scale [3] is $c/(2B)=10.7$ cm for $B=1.4$ GHz. The sub-centimetre errors above describe the localization of an isolated, high-SNR reflector peak. They should not be interpreted as the resolvability of two reflectors separated by less than the nominal bandwidth scale.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig_q1_3_ranging.png}
+\caption{Estimated versus nominal range for the twenty evaluation groups (left) and focused magnitude profiles for two 65 cm reflectors (right).}
+\label{fig:ranging}
+\end{figure}
+
+\section{Problem 2: wall-section imaging}
+
+\subsection{Two-dimensional coherent back-projection}
+
+We use row 4, which contains the transmitter and seven receiving antennas at $z=54.5$ cm. For pixel $p=(x,y)$ and scan $j$, let $\tau_{ji}(p)$ be the bistatic delay relative to the direct-wave reference. The eightfold-interpolated complex pulse-compressed trace is sampled at this delay and phase compensated according to Eq.~\eqref{eq:nyquist}. The image is
+\begin{equation}
+I(p)=\left|\sum_{j=1}^{33}\sum_{i=1}^{7}m_{ji}\left(\tau_{ji}(p)\right)\exp[-j2\pi f_s\tau_{ji}(p)]\right|.
+\label{eq:2d}
+\end{equation}
+This uses 231 bistatic observations and the image domain $x\in[-20,140]$ cm, $y\in[0,250]$ cm.
+
+\subsection{Bounded distance-dependent gain}
+
+The front and rear walls have specified thicknesses of 10.5 and 35 cm, respectively. We locate the dominant reflecting face of each wall. A ridge width also depends on bandwidth, beam width and illumination outside the selected plane, so it cannot by itself determine the material thickness. The late wall return is weakened by geometric spreading and transmission through the front wall. We use the bounded gain
+\begin{equation}
+G(R)=\left[\frac{\max(R,45)}{45}\right]
+\exp\left[0.0038\max(0,R-65)\right]
+\left[1+(R/238)^{10}\right]^{-1/2}.
+\label{eq:gain}
+\end{equation}
+The first two factors increase late-return visibility. The final factor prevents the far end of the image window from dominating the display. The coefficients are chosen from the known scene scale and are evaluated by comparing fixed image regions before and after processing. They are not presented as independent material attenuation measurements.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig_q2_1_gain_scheme.png}
+\caption{Bounded gain curve and a representative one-dimensional wall return before and after gain compensation.}
+\label{fig:gain}
+\end{figure}
+
+\subsection{Wall locations and visibility}
+
+Robust weighted ridge fitting gives the front-wall line
+\[
+y=0.1915x+36.37\ \text{cm},\qquad x\in[20,112]\ \text{cm},
+\]
+with angle $10.84^\circ$ and RMSE $2.23$ cm. The rear-wall line is
+\[
+y=-0.0284x+205.86\ \text{cm},\qquad x\in[-20,140]\ \text{cm},
+\]
+with angle $-1.63^\circ$ and RMSE $3.21$ cm.
+
+In the shadow region $20\le x\le110$ cm and $185\le y\le230$ cm, the rear-wall-to-background contrast increases from $4.21$ to $7.07$ dB. The rear/front ratio increases from $-11.72$ to $3.16$ dB, and the standardized contrast increases from $1.29$ to $2.13$. These statistics use fixed percentiles and a fixed background rectangle, so the comparison measures visibility improvement under the specified gain rather than a change in physical signal energy.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig_q2_2_wall_2d_imaging.png}
+\caption{Two-dimensional coherent wall reconstruction before and after bounded range gain. Dashed lines show the fitted wall ridges.}
+\label{fig:wall2d}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.96\linewidth]{figures/fig_q2_3_coh_vs_incoh.png}
+\caption{Envelope summation (left) and coherent back-projection (right) of the same scans after range gain. The front-wall ridge is more distinct with phase compensation.}
+\end{figure}
+
+\section{Problem 3: three-dimensional reconstruction}
+
+\subsection{Voxel back-projection}
+
+Following the back-projection construction in [4], we extend Eq.~\eqref{eq:2d} to the individual antenna heights. The wall volume uses 33 scans and $33\times63=2079$ bistatic observations. The metal scene uses 27 scans and $27\times63=1701$ observations. The voxel spacing is 2 cm in the domain specified by the problem. For every voxel, we interpolate the analytic pulse-compressed trace at the bistatic delay and apply the second-Nyquist phase correction before summation. Maximum-intensity projections are used for visualization, while target centroids are computed from voxels above 40\% of the local peak with squared-amplitude weights.
+
+\subsection{Wall volume}
+
+The three-dimensional front-wall ridge is
+\[
+y=0.2032x+36.55\ \text{cm},
+\]
+for $x\in[22,108]$ cm, with angle $11.49^\circ$ and ridge RMSE $1.75$ cm. Its visible vertical support is approximately $z\in[34,74]$ cm. The rear wall is
+\[
+y=0.0020x+204.56\ \text{cm},
+\]
+for $x\in[-20,140]$ cm, with angle $0.12^\circ$ and ridge RMSE $2.01$ cm. Its visible support is approximately $z\in[22,78]$ cm.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig_q3_1_wall_3d.png}
+\caption{Wall reconstruction. The point cloud shows strong scattering voxels, and the three projections show the horizontal position and height of the two wall returns.}
+\label{fig:wall3d}
+\end{figure}
+
+\paragraph{Check against the scene sketch.} The front-wall endpoints in the supplied plan are $(25,37)$ and $(106,56)$ cm. They imply $13.2^\circ$ to the scan axis. The volume ridge gives $11.5^\circ$ and its ends differ by about 5 cm and 3 cm from these two reference points. The rear ridge lies about 4.7 cm beyond the nominal 200 cm front face. These comparisons use the scene sketch as a geometric check. The finite beam width, multipath and the air-speed approximation can all displace a scattering ridge from a physical interface.
+
+\subsection{Metal targets}
+
+The strongest foreground cluster is found at $(28,146,46)$ cm and has weighted centroid\linebreak[1] $(28.9,145.6,47.1)$ cm. The thresholded response occupies $x\in[24,34]$, $y\in[132,158]$, and $z\in[30,64]$ cm. Its farther range and vertically continuous return agree with the metal pillar in the scene photographs.
+
+After excluding a 25 cm neighborhood around that cluster, the second foreground cluster is found at $(96,78,46)$ cm with centroid $(96.5,78.6,42.8)$ cm. Its strong return spans $x\in[92,100]$, $y\in[68,90]$, and $z\in[20,56]$ cm. The lower concentration is consistent with the metal shovel head, while the upper handle produces a weaker return. The background wall is reconstructed near $y=206$ cm.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig_q3_2_metal_3d.png}
+\caption{Metal scene. The gain-weighted reconstruction shows the background wall in plan view. The unweighted projections below show the height distribution of the pillar and shovel.}
+\label{fig:metal3d}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.96\linewidth]{figures/fig_q3_3_metal_zoom.png}
+\caption{Two viewing angles of the foreground scattering voxels in the metal scene. Both views use the same threshold and coordinates.}
+\end{figure}
+
+\input{robust.tex}
+\section{Validation, limitations, and conclusion}
+
+Offsets and channel responses were fitted on separate groups. The evaluation split was inspected during model development, so its errors describe an internal evaluation on this apparatus. The ranging results are strong because the task is isolated-peak localization with known scene geometry. They do not establish that two adjacent reflectors separated by less than $10.7$ cm are resolvable.
+
+The geometric model uses a constant wave speed and an effective offset for each reflector class. Brick or other dielectric material can introduce extra travel time, so the reconstructed wall range is an apparent range under the adopted model. Channel response also depends on angle and polarization. The metal-plate calibration therefore provides an effective response correction rather than a universal antenna calibration. The gain in Eq.~\eqref{eq:gain} improves visibility but does not create information absent from the data. Finally, maximum-intensity projections can combine structures at different depths, which is why the reported target locations are given together with their three-dimensional support intervals.
+
+The same bandpass-aware timing law explains the success of ranging and imaging. After direct-wave removal and channel calibration, the independent ranging groups achieve MAE below $0.4$ cm for both reflector classes. The wall reconstruction consistently shows a positively sloped front ridge and an almost horizontal rear ridge. The three-dimensional volume separates two foreground scatterers in both horizontal position and height distribution, supporting the pillar and shovel interpretation.
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\begin{enumerate}
+\item University of Electronic Science and Technology of China. Problem A, Single-Transmitter Multiple-Receiver Radar Signal Processing and Imaging. 2027 UESTC Mathematical Modeling Simulation, problem statement and attachments.
+\item Oppenheim, A. V., and Schafer, R. W. \textit{Discrete-Time Signal Processing}. 3rd ed., Prentice Hall, 2010.
+\item Richards, M. A. \textit{Fundamentals of Radar Signal Processing}. 2nd ed., McGraw-Hill Education, 2014.
+\item Soumekh, M. \textit{Synthetic Aperture Radar Signal Processing with MATLAB Algorithms}. Wiley, 1999.
+\end{enumerate}
+
+\clearpage\appendix
+\input{measurements.tex}
+\input{frequency_samples.tex}
+\clearpage\section{Reproducibility}
+Use Python 3.11. From the directory containing both the organizer's extracted data tree and the \texttt{English\_Paper} folder, install the dependencies and run the analysis in this order. Keep the original data folder names used by the reader.
+\begin{verbatim}
+python -m pip install numpy pandas pillow opencv-python-headless
+python English_Paper/src_A/q1_calibration_ranging.py
+python English_Paper/src_A/q2_2d_imaging.py
+python English_Paper/src_A/q3_3d_imaging.py
+python English_Paper/paper_A/robust.py
+\end{verbatim}
+Q1 writes the calibration parameters used by Q2 and Q3. Q2 provides the scan orientation used in Q3. The sensitivity script reads the unweighted Q3 metal volume. All four scripts write their results to \texttt{English\_Paper/results\_A/}.
+\input{code_appendix.tex}
+\clearpage\section*{AI Use Report}\addcontentsline{toc}{section}{AI Use Report}
+Gemini (gemini-4-neon) assisted in comparing the two problems, reading the supplied records, developing the calibration and imaging scripts, and interpreting the resulting figures. OpenAI models (gpt-6.2-sol in the earlier draft and gpt-6.2-astra in this revision), accessed through DeepSeek Harness, assisted with the English manuscript, checks on the reported metrics, figure preparation, and LaTeX typesetting. The revision used saved numerical outputs to recompute the threshold comparisons reported in the text. The competition statement, measurements, and scene photographs came from the organizer [1].

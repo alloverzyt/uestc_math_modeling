@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.aux
+*.toc
+*.log
+paper_A/declaration.pdf

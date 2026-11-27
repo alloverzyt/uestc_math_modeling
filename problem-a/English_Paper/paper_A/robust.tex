@@ -1,0 +1,54 @@
+\subsection{Threshold sensitivity of the metal-target centroids}
+\label{sec:threshold-sensitivity}
+
+The foreground-object centroids are obtained from the saved unweighted reconstruction volume
+\texttt{q3\_metal\_vol.npz}. To test whether the reported locations depend strongly on the
+chosen isosurface, we repeated the amplitude-squared weighted centroid calculation at relative
+thresholds $q\in\{0.25,0.35,0.40,0.45,0.55,0.65\}$. For each object, the threshold mask was
+formed inside a fixed box isolating the corresponding foreground peak,
+\begin{equation}
+\mathcal{M}_q=\{(x,y,z):V(x,y,z)\ge q\,V_{\max}\},
+\end{equation}
+and the centroid was computed as
+\begin{equation}
+\bar{\boldsymbol r}_q=\frac{\sum_{\boldsymbol r\in\mathcal{M}_q}V(\boldsymbol r)^2\boldsymbol r}
+{\sum_{\boldsymbol r\in\mathcal{M}_q}V(\boldsymbol r)^2}.
+\end{equation}
+The source archive includes the script and numerical results for all twelve object--threshold combinations.
+
+\begin{table}[htbp]
+\centering
+\caption{Threshold sensitivity of amplitude-squared weighted metal-target centroids, in cm.}
+\label{tab:threshold-sensitivity}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Object & $q$ & $N_{vox}$ & $\bar x$ & $\bar y$ & $\bar z$ \\
+\midrule
+Pillar & 0.25 & 1353 & 28.89 & 145.51 & 47.23 \\
+Pillar & 0.35 &  915 & 28.86 & 145.54 & 47.12 \\
+Pillar & 0.40 &  768 & 28.85 & 145.61 & 47.14 \\
+Pillar & 0.45 &  627 & 28.83 & 145.71 & 47.09 \\
+Pillar & 0.55 &  428 & 28.93 & 145.60 & 47.08 \\
+Pillar & 0.65 &  283 & 28.90 & 145.65 & 46.98 \\
+\midrule
+Shovel & 0.25 & 859 & 96.48 & 78.44 & 42.30 \\
+Shovel & 0.35 & 536 & 96.50 & 78.55 & 42.69 \\
+Shovel & 0.40 & 438 & 96.51 & 78.61 & 42.84 \\
+Shovel & 0.45 & 354 & 96.54 & 78.63 & 42.95 \\
+Shovel & 0.55 & 200 & 96.43 & 78.69 & 44.50 \\
+Shovel & 0.65 & 123 & 96.41 & 78.85 & 44.90 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The pillar centroid changes by only $0.10$ cm in $x$, $0.20$ cm in $y$, and $0.25$ cm in
+$z$ over the full threshold range. The shovel centroid is similarly stable in horizontal
+position, changing by at most $0.13$ cm in $x$ and $0.41$ cm in $y$. Its vertical coordinate
+moves upward by $2.60$ cm at the most restrictive threshold because the threshold removes
+weaker lower-energy voxels from the elongated shovel response. Over the practical range
+$q=0.25$--$0.55$, the vertical change is $2.20$ cm, while the horizontal coordinates remain
+within half a centimetre. Therefore, the object assignments and the reported horizontal
+locations are robust to the threshold choice. We retain $q=0.40$ because it preserves the
+main scattering support while suppressing diffuse sidelobes, and it is the threshold used for
+the centroids in the object summaries above.

@@ -1,0 +1,28 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{graphicx,amsmath}
+\setlength\textwidth{16.6cm}\setlength\textheight{24cm}
+\setlength\oddsidemargin{-.04cm}\setlength\topmargin{-1.0cm}
+\setlength\parindent{1em}\setlength\parskip{.23em}
+\setcounter{tocdepth}{2}
+\pagestyle{myheadings}\markright{Team J022\hfill Problem A\qquad}
+\newcommand\toprule{\hline}\newcommand\midrule{\hline}\newcommand\bottomrule{\hline}
+\begin{document}
+\thispagestyle{empty}\IfFileExists{declaration.pdf}{\noindent\makebox[\textwidth][c]{\includegraphics[height=.93\textheight]{declaration.pdf}}}{\begin{center}\vspace*{.28\textheight}{\Large Team J022 --- Problem A}\par\bigskip Repository edition\par\medskip The competition copy includes the team declaration on this page.\end{center}}\clearpage
+% The official sheet reserves both outer columns for the contest office.
+\thispagestyle{empty}
+\noindent\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}cl@{}}
+\textbf{For office use only} & \textbf{Team Control Number} & \textbf{For office use only}\\[2pt]
+T1\enspace\rule{2.8cm}{.4pt} & \textbf{J022} & F1\enspace\rule{2.8cm}{.4pt}\\[2pt]
+T2\enspace\rule{2.8cm}{.4pt} & & F2\enspace\rule{2.8cm}{.4pt}\\[2pt]
+T3\enspace\rule{2.8cm}{.4pt} & \textbf{Problem Chosen} & F3\enspace\rule{2.8cm}{.4pt}\\[2pt]
+T4\enspace\rule{2.8cm}{.4pt} & \textbf{A} & F4\enspace\rule{2.8cm}{.4pt}
+\end{tabular*}
+\begin{center}\large\bfseries 2027 Mathematical Contest in Modeling (MCM) Summary Sheet\end{center}
+% The manuscript begins with its starred abstract heading. Style that heading once.
+\let\manuscriptsection\section
+\def\section*#1{\let\section\manuscriptsection\begin{center}\large\bfseries Summary.\end{center}}
+% The template places the solution title above Contents on the following page.
+\let\manuscriptcontents\tableofcontents
+\renewcommand\tableofcontents{\begin{center}\LARGE\bfseries Coherent Ranging and Imaging with a\\ Single-Transmitter Radar Array\end{center}\manuscriptcontents}
+\input{body.tex}
+\end{document}
