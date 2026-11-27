@@ -1,0 +1,43 @@
+{
+  "best_x_sign": 1.0,
+  "sharpness_plus": 6.05,
+  "sharpness_minus": 4.12,
+  "selected_row_1based": 4,
+  "selected_row_z_cm": 54.5,
+  "metrics_before_gain": {
+    "back_to_front_all_dB": -6.55,
+    "back_to_front_shadow_dB": -11.72,
+    "back_SCR_all_dB": 9.39,
+    "back_SCR_shadow_dB": 4.21,
+    "back_CNR_shadow": 1.29
+  },
+  "metrics_after_gain": {
+    "back_to_front_all_dB": 8.6,
+    "back_to_front_shadow_dB": 3.16,
+    "back_SCR_all_dB": 12.51,
+    "back_SCR_shadow_dB": 7.07,
+    "back_CNR_shadow": 2.13
+  },
+  "wall_A_fit": {
+    "x_min": 20.0,
+    "x_max": 112.0,
+    "y_at_xmin": 40.19920283993406,
+    "y_at_xmax": 57.816012170076775,
+    "slope": 0.19148705793633386,
+    "intercept": 36.36946168120738,
+    "angle_deg": 10.840178127075577,
+    "fit_rmse_cm": 2.226445632803905,
+    "n_pts": 83
+  },
+  "wall_B_fit": {
+    "x_min": -20.0,
+    "x_max": 140.0,
+    "y_at_xmin": 206.43079127322554,
+    "y_at_xmax": 201.88558171251836,
+    "slope": -0.028407559754419855,
+    "intercept": 205.86264007813713,
+    "angle_deg": -1.6271956644360173,
+    "fit_rmse_cm": 3.21020209070324,
+    "n_pts": 81
+  }
+}

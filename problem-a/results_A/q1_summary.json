@@ -1,0 +1,18 @@
+{
+  "dsr_metal_db": 11.16,
+  "dsr_wall_db": 10.66,
+  "coh_before": 0.0902,
+  "coh_after": 0.8777,
+  "tstd_before_ns": 0.1245,
+  "tstd_after_ns": 0.074,
+  "d0_metal_cm": 3.883,
+  "d0_wall_cm": 4.603,
+  "metal_val_mae_cm": 0.386,
+  "metal_val_rmse_cm": 0.52,
+  "metal_val_maxerr_cm": 1.11,
+  "metal_val_r2": 0.998939,
+  "wall_val_mae_cm": 0.293,
+  "wall_val_rmse_cm": 0.376,
+  "wall_val_maxerr_cm": 0.721,
+  "wall_val_r2": 0.999893
+}
