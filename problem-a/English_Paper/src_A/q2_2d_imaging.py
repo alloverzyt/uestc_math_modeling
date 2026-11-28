@@ -366,7 +366,7 @@ def main():
             {"x": r_1d[mask_r], "y": db_1d_gain, "label": "After SEC-TGC gain (rear wall enhanced)", "color": PALETTE[1], "width": 3},
         ],
         title="(b) Through-wall point (x=55 cm): range profile before and after gain",
-        xlabel="Range y (cm)", ylabel="Normalized echo magnitude (dB)", xlim=(15, 250), ylim=(-45, 4), legend_pos="tr"
+        xlabel="Range y (cm)", ylabel="Normalized echo magnitude (dB)", xlim=(15, 250), ylim=(-45, 12), legend_pos="tr"
     )
     img21.save(os.path.join(OUT_DIR, "fig_q2_1_gain_scheme.png"))
 
@@ -383,7 +383,7 @@ def main():
         },
         {
             "type": "text",
-            "x": 28, "y": wall_A["y_at_xmin"] - 14,
+            "x": 22, "y": 18,
             "text": f"Front wall A (angle {wall_A['angle_deg']:+.1f}°)", "color": (255, 255, 255)
         },
         {
@@ -393,7 +393,7 @@ def main():
         },
         {
             "type": "text",
-            "x": 15, "y": wall_B["y_at_xmin"] + 14,
+            "x": 10, "y": 226,
             "text": f"Rear wall B (y~{0.5*(wall_B['y_at_xmin']+wall_B['y_at_xmax']):.1f} cm, angle {wall_B['angle_deg']:+.1f}°)",
             "color": (255, 255, 180)
         },

@@ -12,6 +12,7 @@ FILES = (
     ('src_A/q2_2d_imaging.py', 'Gain compensation and wall sections'),
     ('src_A/q3_3d_imaging.py', 'Three-dimensional back-projection'),
     ('paper_A/robust.py', 'Metal-target threshold sensitivity'),
+    ('paper_A/extra_experiments.py', 'Ablation, gain sensitivity and shadow analysis'),
 )
 
 

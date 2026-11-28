@@ -684,7 +684,7 @@ def main():
             {"x": f_plot, "y": ratio_cal_amp, "label": "After calibration relative amplitude |H_cal(f_R)|", "color": PALETTE[2], "width": 3},
         ],
         title="(c) Amplitude ratio across the RF band",
-        xlabel="Physical RF frequency f_R (GHz)", ylabel="Relative amplitude ratio", ylim=(0.2, 2.0), legend_pos="tr"
+        xlabel="Physical RF frequency (GHz)", ylabel="Relative amplitude ratio", ylim=(0.2, 2.0), legend_pos="tr"
     )
     # Panel D: 工作频带内相频差对比
     ph_raw = np.angle(Sp_raw[band_core] * np.conj(Sp_ref[band_core]))[order_f]
@@ -697,7 +697,7 @@ def main():
             {"x": f_plot, "y": ph_cal, "label": "Residual phase after calibration", "color": PALETTE[2], "width": 3},
         ],
         title="(d) Phase difference across the RF band",
-        xlabel="Physical RF frequency f_R (GHz)", ylabel="Relative phase difference (rad)", ylim=(-3.3, 3.3), legend_pos="tr"
+        xlabel="Physical RF frequency (GHz)", ylabel="Relative phase difference (rad)", ylim=(-3.3, 3.3), legend_pos="tr"
     )
     img1.save(os.path.join(OUT_DIR, "fig_q1_1_calibration.png"))
 
@@ -740,7 +740,7 @@ def main():
             {"x": wt_v, "y": we_v, "label": f"Wall (MAE={mae_wv:.2f} cm, r²={r2_wv:.4f})", "color": PALETTE[1], "style": "scatter", "radius": 8},
         ],
         title="(a) Evaluation-set ranging with 63 receivers",
-        xlabel="Reference distance d_true (cm)", ylabel="Estimated distance (cm)",
+        xlabel="Reference distance (cm)", ylabel="Estimated distance (cm)",
         xlim=(35, 130), ylim=(35, 130), legend_pos="tl"
     )
     # Panel B: 63通道相干聚焦剖面示例（Metal plate + Wall各1例）
@@ -749,11 +749,11 @@ def main():
     draw_line_panel(
         img3, (960, 20, 1880, 700),
         [
-            {"x": d_grid - d0_metal, "y": ex_m["p_coh"] / np.max(ex_m["p_coh"]), "label": f"Metal plate {ex_m['name']} (estimate {ex_m['d_app']-d0_metal:.2f}cm)", "color": PALETTE[0], "width": 3},
-            {"x": d_grid - d0_wall, "y": ex_w["p_coh"] / np.max(ex_w["p_coh"]), "label": f"Wall {ex_w['name']} (estimate {ex_w['d_app']-d0_wall:.2f}cm)", "color": PALETTE[1], "width": 3},
+            {"x": d_grid - d0_metal, "y": ex_m["p_coh"] / np.max(ex_m["p_coh"]), "label": f"Metal {ex_m['name']} (est. {ex_m['d_app']-d0_metal:.2f} cm)", "color": PALETTE[0], "width": 3},
+            {"x": d_grid - d0_wall, "y": ex_w["p_coh"] / np.max(ex_w["p_coh"]), "label": f"Wall {ex_w['name']} (est. {ex_w['d_app']-d0_wall:.2f} cm)", "color": PALETTE[1], "width": 3},
         ],
-        title="(b) Coherent range profiles for two evaluation records",
-        xlabel="Target perpendicular distance d (cm)", ylabel="Normalized coherent focus amplitude", xlim=(30, 130), ylim=(0, 1.12), legend_pos="tr"
+        title="(b) Coherent range profiles for two 65 cm records",
+        xlabel="Target perpendicular distance d (cm)", ylabel="Normalized coherent focus amplitude", xlim=(30, 130), ylim=(0, 1.26), legend_pos="tr"
     )
     img3.save(os.path.join(OUT_DIR, "fig_q1_3_ranging.png"))
 

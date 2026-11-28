@@ -1087,8 +1087,8 @@ The listings give the implementation used for the figures and tables. The left m
    >  |H_cal(f_R)|", "color": PALETTE[2], "width": 3},
  685          ],
  686          title="(c) Amplitude ratio across the RF band",
- 687          xlabel="Physical RF frequency f_R (GHz)", ylabel="Relative amplitude ratio", ylim=(0.2, 
-   >  2.0), legend_pos="tr"
+ 687          xlabel="Physical RF frequency (GHz)", ylabel="Relative amplitude ratio", ylim=(0.2, 2.0), 
+   >  legend_pos="tr"
  688      )
  690      ph_raw = np.angle(Sp_raw[band_core] * np.conj(Sp_ref[band_core]))[order_f]
  691      ph_cal = np.angle(Sp_cal[band_core] * np.conj(Sp_ref[band_core]))[order_f]
@@ -1103,7 +1103,7 @@ The listings give the implementation used for the figures and tables. The left m
    >  PALETTE[2], "width": 3},
  698          ],
  699          title="(d) Phase difference across the RF band",
- 700          xlabel="Physical RF frequency f_R (GHz)", ylabel="Relative phase difference (rad)", 
+ 700          xlabel="Physical RF frequency (GHz)", ylabel="Relative phase difference (rad)", 
    >  ylim=(-3.3, 3.3), legend_pos="tr"
  701      )
  702      img1.save(os.path.join(OUT_DIR, "fig_q1_1_calibration.png"))
@@ -1150,7 +1150,7 @@ The listings give the implementation used for the figures and tables. The left m
    >  "color": PALETTE[1], "style": "scatter", "radius": 8},
  741          ],
  742          title="(a) Evaluation-set ranging with 63 receivers",
- 743          xlabel="Reference distance d_true (cm)", ylabel="Estimated distance (cm)",
+ 743          xlabel="Reference distance (cm)", ylabel="Estimated distance (cm)",
  744          xlim=(35, 130), ylim=(35, 130), legend_pos="tl"
  745      )
  747      ex_m = res_mv[4]
@@ -1159,13 +1159,13 @@ The listings give the implementation used for the figures and tables. The left m
  750          img3, (960, 20, 1880, 700),
  751          [
  752              {"x": d_grid - d0_metal, "y": ex_m["p_coh"] / np.max(ex_m["p_coh"]), "label": f"Metal 
-   >  plate {ex_m['name']} (estimate {ex_m['d_app']-d0_metal:.2f}cm)", "color": PALETTE[0], "width": 3},
+   >  {ex_m['name']} (est. {ex_m['d_app']-d0_metal:.2f} cm)", "color": PALETTE[0], "width": 3},
  753              {"x": d_grid - d0_wall, "y": ex_w["p_coh"] / np.max(ex_w["p_coh"]), "label": f"Wall 
-   >  {ex_w['name']} (estimate {ex_w['d_app']-d0_wall:.2f}cm)", "color": PALETTE[1], "width": 3},
+   >  {ex_w['name']} (est. {ex_w['d_app']-d0_wall:.2f} cm)", "color": PALETTE[1], "width": 3},
  754          ],
- 755          title="(b) Coherent range profiles for two evaluation records",
+ 755          title="(b) Coherent range profiles for two 65 cm records",
  756          xlabel="Target perpendicular distance d (cm)", ylabel="Normalized coherent focus 
-   >  amplitude", xlim=(30, 130), ylim=(0, 1.12), legend_pos="tr"
+   >  amplitude", xlim=(30, 130), ylim=(0, 1.26), legend_pos="tr"
  757      )
  758      img3.save(os.path.join(OUT_DIR, "fig_q1_3_ranging.png"))
  760      summary = {
@@ -1482,7 +1482,7 @@ The listings give the implementation used for the figures and tables. The left m
  367          ],
  368          title="(b) Through-wall point (x=55 cm): range profile before and after gain",
  369          xlabel="Range y (cm)", ylabel="Normalized echo magnitude (dB)", xlim=(15, 250), 
-   >  ylim=(-45, 4), legend_pos="tr"
+   >  ylim=(-45, 12), legend_pos="tr"
  370      )
  371      img21.save(os.path.join(OUT_DIR, "fig_q2_1_gain_scheme.png"))
  374      db_raw = 20.0 * np.log10(img_raw / (np.max(img_raw) + 1e-30) + 1e-5)
@@ -1497,7 +1497,7 @@ The listings give the implementation used for the figures and tables. The left m
  383          },
  384          {
  385              "type": "text",
- 386              "x": 28, "y": wall_A["y_at_xmin"] - 14,
+ 386              "x": 22, "y": 18,
  387              "text": f"Front wall A (angle {wall_A['angle_deg']:+.1f}\xb0)", "color": (255, 255, 
    >  255)
  388          },
@@ -1509,7 +1509,7 @@ The listings give the implementation used for the figures and tables. The left m
  393          },
  394          {
  395              "type": "text",
- 396              "x": 15, "y": wall_B["y_at_xmin"] + 14,
+ 396              "x": 10, "y": 226,
  397              "text": f"Rear wall B (y~{0.5*(wall_B['y_at_xmin']+wall_B['y_at_xmax']):.1f} cm, 
    >  angle {wall_B['angle_deg']:+.1f}\xb0)",
  398              "color": (255, 255, 180)
@@ -1896,7 +1896,7 @@ The listings give the implementation used for the figures and tables. The left m
  338          annotations=[
  339              {"xyz": tuple(c_pillar["centroid_xyz_cm"]), "text": f"Pillar 
    >  ({c_pillar['centroid_xyz_cm'][0]:.1f},{c_pillar['centroid_xyz_cm'][1]:.1f},{c_pillar['centroid_xyz
-   >  _cm'][2]:.1f})", "color": (210, 20, 20), "dx": -145, "dy": -38},
+   >  _cm'][2]:.1f})", "color": (210, 20, 20), "dx": -88, "dy": -46},
  340              {"xyz": tuple(c_shovel["centroid_xyz_cm"]), "text": f"Shovel 
    >  ({c_shovel['centroid_xyz_cm'][0]:.1f},{c_shovel['centroid_xyz_cm'][1]:.1f},{c_shovel['centroid_xyz
    >  _cm'][2]:.1f})", "color": (20, 130, 20), "dx": 14, "dy": -26},
@@ -1960,7 +1960,7 @@ The listings give the implementation used for the figures and tables. The left m
  388          annotations=[
  389              {"xyz": tuple(c_pillar["centroid_xyz_cm"]), "text": f"Pillar 
    >  ({c_pillar['centroid_xyz_cm'][0]:.1f},{c_pillar['centroid_xyz_cm'][1]:.1f},{c_pillar['centroid_xyz
-   >  _cm'][2]:.1f})", "color": (210, 20, 20), "dx": -155, "dy": -30},
+   >  _cm'][2]:.1f})", "color": (210, 20, 20), "dx": -88, "dy": -44},
  390              {"xyz": tuple(c_shovel["centroid_xyz_cm"]), "text": f"Shovel 
    >  ({c_shovel['centroid_xyz_cm'][0]:.1f},{c_shovel['centroid_xyz_cm'][1]:.1f},{c_shovel['centroid_xyz
    >  _cm'][2]:.1f})", "color": (20, 130, 20), "dx": 16, "dy": -24},
@@ -2074,5 +2074,362 @@ The listings give the implementation used for the figures and tables. The left m
   72      print(f"wrote {OUT_JSON}")
   75  if __name__ == "__main__":
   76      main()
+\end{verbatim}
+\endgroup
+
+\clearpage
+\subsection{Ablation, gain sensitivity and shadow analysis}
+\noindent\texttt{\detokenize{paper_A/extra_experiments.py}}
+\begingroup\fontsize{8.2}{10}\selectfont\setlength{\parskip}{0pt}\begin{verbatim}
+  14  import os
+  15  import sys
+  16  import json
+  17  import numpy as np
+  18  import pandas as pd
+  19  from PIL import Image, ImageDraw
+  21  ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+  22  WORKSPACE = os.path.dirname(os.path.dirname(os.path.dirname(ROOT)))
+  24  sys.path.insert(0, os.path.join(ROOT, "src_A"))
+  26  from radar_io import (
+  27      FS, TS, NP, C_CM_S, TX_ROW, TX_COL_IN_ROW, ROW_Z_CM,
+  28      get_reference_lfm, get_array_geometry, load_group_cube,
+  29      list_imaging_prefixes, align_cube_to_ref_nyq2
+  30  )
+  31  import radar_io
+  33  if not os.path.isdir(radar_io.DATA_ROOT):
+  34      radar_io.DATA_ROOT = os.path.join(
+  35          WORKSPACE, "\u7ade\u8d5b\u9898\u76ee",
+  36          "A \u9898\uff1a\u5355\u53d1\u591a\u6536\u4e0b\u7684\u96f7\u8fbe\u4fe1\u53f7\u5904\u7406\u5
+   >  3ca\u6210\u50cf\u95ee\u9898", "\u9644\u4ef6"
+  37      )
+  39  from q1_calibration_ranging import (
+  40      list_labeled_folders, pulse_compress_analytic, suppress_direct_wave_channelwise
+  41  )
+  42  from q2_2d_imaging import (
+  43      upsampled_pc_analytic, bp_2d_row, eval_backwall_metrics, fit_wall_segment
+  44  )
+  45  from plot_lib import draw_heatmap_panel, get_font, draw_centered_text
+  47  RES_DIR = os.path.join(ROOT, "results_A")
+  48  FIG_DIR = os.path.join(ROOT, "paper_A", "figures")
+  49  os.makedirs(RES_DIR, exist_ok=True)
+  50  os.makedirs(FIG_DIR, exist_ok=True)
+  53  def run_ablation_and_spatial_map():
+  54      print("[1/3] Running Problem 1.3 Ablation Study & 63-Channel Spatial Calibration Map...")
+  55      s_t, S_rfft, freqs, f_rf = get_reference_lfm()
+  56      coords, dist_tx, rx_mask = get_array_geometry(x_sign=1.0)
+  57      band = (freqs >= 0.3e9) & (freqs <= 1.7e9)
+  59      cal = np.load(os.path.join(RES_DIR, "q1_calibration_params.npz"))
+  60      free_template_rfft = cal["free_template_rfft"]
+  61      H_cal_inv = cal["H_cal_inv"]
+  62      W_band = cal["W_band"]
+  63      p0_ref = int(cal["p0_ref"])
+  64      REF_R, REF_K = int(cal["REF_R"]), int(cal["REF_K"])
+  65      ch_weights = cal["ch_weights"]
+  66      r_ref_perp = float(dist_tx[REF_R, REF_K])
+  69      df_cal = pd.read_csv(os.path.join(RES_DIR, "q1_channel_calibration_table.csv"))
+  70      odd = df_cal[df_cal["\u884c\u53f7"] % 2 == 1]
+  71      even = df_cal[df_cal["\u884c\u53f7"] % 2 == 0]
+  72      odd_abs_psi = np.abs(odd["\u5269\u4f59\u76f8\u4f4d\u5747\u503c_rad"].values)
+  73      even_abs_psi = np.abs(even["\u5269\u4f59\u76f8\u4f4d\u5747\u503c_rad"].values)
+  74      row_stats = {
+  75          "odd_rows_abs_psi_median_rad": round(float(np.median(odd_abs_psi)), 3),
+  76          "odd_rows_abs_psi_range_rad": [round(float(odd_abs_psi.min()), 3), 
+   >  round(float(odd_abs_psi.max()), 3)],
+  77          "even_rows_abs_psi_median_rad": round(float(np.median(even_abs_psi)), 3),
+  78          "even_rows_abs_psi_range_rad": [round(float(even_abs_psi.min()), 3), 
+   >  round(float(even_abs_psi.max()), 3)],
+  79      }
+  80      print("  Row phase pattern:", row_stats)
+  83      mat_tau = np.full((8, 8), np.nan)
+  84      mat_gain = np.full((8, 8), np.nan)
+  85      mat_psi = np.full((8, 8), np.nan)
+  86      for _, row in df_cal.iterrows():
+  87          r, k = int(row["\u884c\u53f7"]) - 1, int(row["\u884c\u5185\u5e8f\u53f7"]) - 1
+  88          mat_tau[r, k] = row["\u65f6\u5ef6\u5dee_ns"]
+  89          mat_gain[r, k] = row["\u9891\u5e26\u5e73\u5747\u5e45\u5ea6\u6bd4G"]
+  90          mat_psi[r, k] = row["\u5269\u4f59\u76f8\u4f4d\u5747\u503c_rad"]
+  93      from plot_lib import apply_colormap, draw_rotated_text, fmt_num, nice_ticks
+  94      img_map = Image.new("RGB", (2160, 740), (255, 255, 255))
+  95      draw = ImageDraw.Draw(img_map)
+  96      panels = [
+  97          (mat_tau, "(a) Relative Hardware Delay (ns)", "Delay (ns)", -0.24, 0.16, "turbo"),
+  98          (mat_gain, "(b) Band-Mean Amplitude Ratio G", "Ratio G", 0.40, 1.10, "viridis"),
+  99          (mat_psi, "(c) Circular-Mean Residual Phase (rad)", "Phase (rad)", -3.14, 3.14, "turbo"),
+ 100      ]
+ 101      f_title = get_font(22, bold=True)
+ 102      f_lbl = get_font(20)
+ 103      f_tick = get_font(17)
+ 104      f_cell = get_font(15, bold=True)
+ 105      for pi, (mat, title, clbl, vmin, vmax, cmap) in enumerate(panels):
+ 106          bx0 = 15 + pi * 710
+ 107          bx1 = bx0 + 695
+ 108          y0, y1 = 20, 710
+ 109          px0, py0, px1, py1 = bx0 + 82, y0 + 54, bx1 - 115, y1 - 68
+ 110          pw, ph = px1 - px0, py1 - py0
+ 111          cw, ch = pw / 8.0, ph / 8.0
+ 112          norm = np.clip((np.nan_to_num(mat, nan=0.0) - vmin) / (vmax - vmin + 1e-12), 0.0, 1.0)
+ 113          rgb = apply_colormap(norm, cmap=cmap)
+ 114          for r in range(8):
+ 115              for k in range(8):
+ 116                  cx0, cy0 = px0 + k * cw, py0 + r * ch
+ 117                  cx1, cy1 = px0 + (k + 1) * cw, py0 + (r + 1) * ch
+ 118                  if r == TX_ROW and k == TX_COL_IN_ROW:
+ 119                      draw.rectangle([cx0, cy0, cx1, cy1], fill=(45, 50, 58), outline=(255, 255, 
+   >  255), width=2)
+ 120                      draw_centered_text(draw, ((cx0 + cx1) / 2, (cy0 + cy1) / 2), "Tx", f_cell, 
+   >  (255, 255, 255))
+ 121                  else:
+ 122                      col = tuple(int(v) for v in rgb[r, k])
+ 123                      draw.rectangle([cx0, cy0, cx1, cy1], fill=col, outline=(255, 255, 255), 
+   >  width=2)
+ 124                      if r == REF_R and k == REF_K:
+ 125                          draw.rectangle([cx0 + 2, cy0 + 2, cx1 - 2, cy1 - 2], outline=(255, 255, 
+   >  120), width=3)
+ 126                          draw_centered_text(draw, ((cx0 + cx1) / 2, (cy0 + cy1) / 2), "Ref", 
+   >  f_cell, (255, 255, 255))
+ 127          draw.rectangle([px0, py0, px1, py1], outline=(40, 40, 40), width=2)
+ 128          for idx in range(8):
+ 129              gx = px0 + (idx + 0.5) * cw
+ 130              gy = py0 + (idx + 0.5) * ch
+ 131              draw_centered_text(draw, (gx, py1 + 20), str(idx + 1), f_tick, (30, 30, 30))
+ 132              draw_centered_text(draw, (px0 - 20, gy), str(idx + 1), f_tick, (30, 30, 30))
+ 134          cbx0, cbx1 = px1 + 16, px1 + 38
+ 135          cb_grad = np.linspace(1.0, 0.0, ph)[:, None]
+ 136          cb_rgb = apply_colormap(np.repeat(cb_grad, cbx1 - cbx0, axis=1), cmap=cmap)
+ 137          img_map.paste(Image.fromarray(cb_rgb), (cbx0, py0))
+ 138          draw.rectangle([cbx0, py0, cbx1, py1], outline=(50, 50, 50), width=1)
+ 139          for cv in nice_ticks(vmin, vmax, 6):
+ 140              gy = py1 - (cv - vmin) / (vmax - vmin + 1e-12) * ph
+ 141              draw.line([(cbx1, gy), (cbx1 + 5, gy)], fill=(40, 40, 40), width=1)
+ 142              draw.text((cbx1 + 8, gy - 9), fmt_num(cv), font=get_font(15), fill=(30, 30, 30))
+ 143          draw_rotated_text(img_map, (bx1 - 14, (py0 + py1) / 2), clbl, get_font(17), (30, 30, 30), 
+   >  angle=90)
+ 144          draw_centered_text(draw, ((px0 + px1) / 2, y0 + 26), title, f_title, (15, 25, 45))
+ 145          draw_centered_text(draw, ((px0 + px1) / 2, py1 + 48), "In-row antenna index k", f_lbl, 
+   >  (20, 20, 20))
+ 146          draw_rotated_text(img_map, (bx0 + 22, (py0 + py1) / 2), "Array row index r", f_lbl, (20, 
+   >  20, 20), angle=90)
+ 147      out_map = os.path.join(RES_DIR, "fig_q1_0_array_cal_map.png")
+ 148      img_map.save(out_map, dpi=(300, 300))
+ 149      img_map.save(os.path.join(FIG_DIR, "fig_q1_0_array_cal_map.png"), dpi=(300, 300))
+ 150      print("  Saved crisp fig_q1_0_array_cal_map.png")
+ 153      metal_all = list_labeled_folders(os.path.join(radar_io.DATA_ROOT, 
+   >  "\u9644\u4ef62-\u6d4b\u8ddd\u6570\u636e", "\u91d1\u5c5e\u677f\u6570\u636e"))
+ 154      wall_all = list_labeled_folders(os.path.join(radar_io.DATA_ROOT, 
+   >  "\u9644\u4ef62-\u6d4b\u8ddd\u6570\u636e", "\u5899\u4f53\u6570\u636e"))
+ 155      splits = {
+ 156          "metal_cal": [metal_all[i] for i in range(0, len(metal_all), 2)],
+ 157          "metal_val": [metal_all[i] for i in range(1, len(metal_all), 2)],
+ 158          "wall_cal": [wall_all[i] for i in range(0, len(wall_all), 2)],
+ 159          "wall_val": [wall_all[i] for i in range(1, len(wall_all), 2)],
+ 160      }
+ 162      rx_idx = np.argwhere(rx_mask)
+ 163      r_perp_vec = np.array([dist_tx[r, k] for r, k in rx_idx])
+ 164      w_vec = np.array([ch_weights[r, k] for r, k in rx_idx])
+ 165      f_idx_sub = np.where(band)[0][::2]
+ 166      fR_sub = f_rf[f_idx_sub]
+ 167      S_conj_sub = np.conj(S_rfft[f_idx_sub])
+ 168      shift_p0_phase = np.exp(-1j * 2.0 * np.pi * fR_sub * (p0_ref * TS))
+ 169      d_grid = np.arange(30.0, 145.0, 0.2)
+ 172      E_kernels = []
+ 173      for ci in range(len(rx_idx)):
+ 174          rp = r_perp_vec[ci]
+ 175          taus = (np.sqrt(rp ** 2 + (2.0 * d_grid) ** 2) - r_ref_perp) / C_CM_S
+ 176          E_kernels.append(np.exp(-1j * 2.0 * np.pi * np.outer(taus, fR_sub)).astype(np.complex64))
+ 177      ref_ci = int(np.where((rx_idx[:, 0] == REF_R) & (rx_idx[:, 1] == REF_K))[0][0])
+ 179      def pick_peak(p):
+ 180          pk = int(np.argmax(p))
+ 181          if 0 < pk < len(d_grid) - 1:
+ 182              y1, y2, y3 = p[pk - 1], p[pk], p[pk + 1]
+ 183              dd = 0.5 * (y1 - y3) / (y1 - 2 * y2 + y3 + 1e-30)
+ 184              return float(d_grid[pk] + dd * 0.2)
+ 185          return float(d_grid[pk])
+ 187      def estimate_variants(items):
+ 188          out = {"full_63": [], "uncal_63": [], "single_ref": []}
+ 189          d_trues = []
+ 190          W_b_sub = W_band[f_idx_sub]
+ 191          H_sub = np.array([H_cal_inv[r, k, f_idx_sub] for r, k in rx_idx], dtype=np.complex64)
+ 192          common_f = (S_conj_sub * shift_p0_phase).astype(np.complex64)
+ 193          for name, d_true, fp in items:
+ 194              cube = load_group_cube(fp)
+ 195              X_al, _ = align_cube_to_ref_nyq2(cube, free_template_rfft, freqs, f_rf)
+ 196              Y_rfft, _ = suppress_direct_wave_channelwise(
+ 197                  X_al, free_template_rfft, None, p0_ref, S_rfft, freqs, f_rf, band
+ 198              )
+ 199              d_trues.append(d_true)
+ 200              Y_sub = np.array([Y_rfft[r, k, f_idx_sub] for r, k in rx_idx], dtype=np.complex64)
+ 201              M_cal = Y_sub * H_sub * common_f[None, :]
+ 202              M_uncal = Y_sub * W_b_sub[None, :].astype(np.float32) * common_f[None, :]
+ 204              coh_cal = np.zeros(len(d_grid), dtype=np.complex64)
+ 205              coh_uncal = np.zeros(len(d_grid), dtype=np.complex64)
+ 206              for ci in range(len(rx_idx)):
+ 207                  E = E_kernels[ci]
+ 208                  coh_cal += np.float32(w_vec[ci]) * (E @ M_cal[ci])
+ 209                  v_u = E @ M_uncal[ci]
+ 210                  coh_uncal += np.float32(w_vec[ci]) * v_u
+ 211                  if ci == ref_ci:
+ 212                      p_ref = np.abs(v_u)
+ 213              out["full_63"].append(pick_peak(np.abs(coh_cal)))
+ 214              out["uncal_63"].append(pick_peak(np.abs(coh_uncal)))
+ 215              out["single_ref"].append(pick_peak(p_ref))
+ 216          return np.array(d_trues), {k: np.array(v) for k, v in out.items()}
+ 218      ablation = {}
+ 219      for target in ("metal", "wall"):
+ 220          dt_c, pred_c = estimate_variants(splits[f"{target}_cal"])
+ 221          dt_v, pred_v = estimate_variants(splits[f"{target}_val"])
+ 222          ablation[target] = {}
+ 223          for mode in ("uncal_63", "single_ref", "full_63"):
+ 224              d0 = float(np.mean(pred_c[mode] - dt_c))
+ 225              est_v = pred_v[mode] - d0
+ 226              err = est_v - dt_v
+ 227              ablation[target][mode] = {
+ 228                  "d0_cm": round(d0, 3),
+ 229                  "mae_cm": round(float(np.mean(np.abs(err))), 3),
+ 230                  "rmse_cm": round(float(np.sqrt(np.mean(err ** 2))), 3),
+ 231                  "max_err_cm": round(float(np.max(np.abs(err))), 3),
+ 232                  "r2": round(float(np.corrcoef(dt_v, est_v)[0, 1] ** 2), 6),
+ 233              }
+ 234              print(f"  Ablation [{target:5s} | {mode:10s}]: 
+   >  MAE={ablation[target][mode]['mae_cm']:.3f} cm, RMSE={ablation[target][mode]['rmse_cm']:.3f} cm, 
+   >  Max={ablation[target][mode]['max_err_cm']:.3f} cm, R2={ablation[target][mode]['r2']:.6f}")
+ 235      return row_stats, ablation
+ 238  def run_q2_gain_sensitivity():
+ 239      print("\n[2/3] Running Problem 2.1 SEC-TGC Gain Parameter Sensitivity Study (3x3 grid)...")
+ 240      s_t, S_rfft, freqs, f_rf = get_reference_lfm()
+ 241      band = (freqs >= 0.3e9) & (freqs <= 1.7e9)
+ 242      cal = np.load(os.path.join(RES_DIR, "q1_calibration_params.npz"))
+ 243      free_template_rfft = cal["free_template_rfft"]
+ 244      H_cal_inv = cal["H_cal_inv"]
+ 245      p0_ref = int(cal["p0_ref"])
+ 246      REF_R, REF_K = int(cal["REF_R"]), int(cal["REF_K"])
+ 247      d0_wall = float(cal["d0_wall"])
+ 249      coords, dist_tx, _ = get_array_geometry(x_sign=1.0)
+ 250      r_ref_perp = float(dist_tx[REF_R, REF_K])
+ 252      wall_img_dir = os.path.join(radar_io.DATA_ROOT, "\u9644\u4ef63-\u6210\u50cf\u6570\u636e", 
+   >  "\u5899\u4f53")
+ 253      prefixes = list_imaging_prefixes(wall_img_dir)
+ 254      x_scans = np.array([-20.0 + 5.0 * j for j in range(33)], dtype=np.float64)
+ 255      row_sel = 3
+ 256      up_factor = 8
+ 258      pc_row_scans = []
+ 259      for pref in prefixes:
+ 260          cube = load_group_cube(wall_img_dir, prefix=pref)
+ 261          X_al, _ = align_cube_to_ref_nyq2(cube, free_template_rfft, freqs, f_rf)
+ 262          Y_rfft, _ = suppress_direct_wave_channelwise(
+ 263              X_al, free_template_rfft, None, p0_ref, S_rfft, freqs, f_rf, band
+ 264          )
+ 265          Y_cal = Y_rfft * H_cal_inv
+ 266          pc_row_scans.append(upsampled_pc_analytic(Y_cal[row_sel], S_rfft, band, p0_ref, 
+   >  up_factor=up_factor))
+ 267      pc_row_scans = np.stack(pc_row_scans, axis=0)
+ 269      x_grid = np.arange(-20.0, 140.5, 1.0)
+ 270      y_grid = np.arange(0.0, 250.5, 1.0)
+ 271      dt_up = TS / up_factor
+ 272      L_up = pc_row_scans.shape[-1]
+ 273      r_oneway = 0.5 * (np.arange(L_up) * dt_up * C_CM_S + r_ref_perp) - d0_wall
+ 276      XX, YY = np.meshgrid(x_grid, y_grid)
+ 277      rx_ks = [k for k in range(8) if k != TX_COL_IN_ROW]
+ 278      rx_dx = np.array([coords[row_sel, k, 0] for k in rx_ks])
+ 281      taus_all = []
+ 282      i0_all = []
+ 283      frac_all = []
+ 284      valid_all = []
+ 285      ph_all = []
+ 286      for j, xj in enumerate(x_scans):
+ 287          R_tx = np.sqrt((XX - xj) ** 2 + (YY + d0_wall) ** 2)
+ 288          for ki, k in enumerate(rx_ks):
+ 289              xr = xj + rx_dx[ki]
+ 290              R_rx = np.sqrt((XX - xr) ** 2 + (YY + d0_wall) ** 2)
+ 291              tau = (R_tx + R_rx - r_ref_perp) / C_CM_S
+ 292              f_idx = tau / dt_up
+ 293              valid = (f_idx >= 1.0) & (f_idx < L_up - 2.0)
+ 294              i0 = np.clip(np.floor(f_idx).astype(np.int32), 0, L_up - 2)
+ 295              frac = (f_idx - i0).astype(np.float32)
+ 296              ph = np.exp(-1j * 2.0 * np.pi * FS * tau).astype(np.complex64)
+ 297              taus_all.append((j, k))
+ 298              i0_all.append(i0)
+ 299              frac_all.append(frac)
+ 300              valid_all.append(valid)
+ 301              ph_all.append(ph)
+ 303      pc_c64 = pc_row_scans.astype(np.complex64)
+ 304      rows = []
+ 305      for gamma in (0.8, 1.0, 1.2):
+ 306          for alpha in (0.0020, 0.0038, 0.0055):
+ 307              g_vec = (((np.maximum(r_oneway, 45.0) / 45.0) ** gamma)
+ 308                       * np.exp(alpha * np.maximum(0.0, r_oneway - 65.0))
+ 309                       / np.sqrt(1.0 + (np.maximum(r_oneway, 0.0) / 238.0) ** 
+   >  10)).astype(np.float32)
+ 310              acc = np.zeros((len(y_grid), len(x_grid)), dtype=np.complex64)
+ 311              for idx_pair, (j, k) in enumerate(taus_all):
+ 312                  sig = pc_c64[j, k] * g_vec
+ 313                  i0 = i0_all[idx_pair]
+ 314                  frac = frac_all[idx_pair]
+ 315                  val = ((np.float32(1.0) - frac) * sig[i0] + frac * sig[i0 + 1]) * ph_all[idx_pair]
+ 316                  acc += np.where(valid_all[idx_pair], val, np.complex64(0.0))
+ 317              im = np.abs(acc).astype(np.float64)
+ 318              m = eval_backwall_metrics(im, x_grid, y_grid)
+ 319              im_n = im / (np.max(im) + 1e-30)
+ 320              bp_y = np.max(im_n[y_grid >= 140, :], axis=1)
+ 321              yb = float(y_grid[y_grid >= 140][np.argmax(bp_y)])
+ 322              wb = fit_wall_segment(im_n, x_grid, y_grid, (-20, 140), (max(175.0, yb - 22.0), 
+   >  min(240.0, yb + 22.0)), q_thresh=0.28)
+ 323              rec = {
+ 324                  "gamma": gamma,
+ 325                  "alpha_cm": alpha,
+ 326                  "gain_205cm_dB": round(float(20.0 * np.log10((((205.0/45.0)**gamma) * 
+   >  np.exp(alpha*(205.0-65.0)) / np.sqrt(1.0+(205.0/238.0)**10)))), 2),
+ 327                  "back_to_front_shadow_dB": m["back_to_front_shadow_dB"],
+ 328                  "back_SCR_shadow_dB": m["back_SCR_shadow_dB"],
+ 329                  "back_CNR_shadow": m["back_CNR_shadow"],
+ 330                  "rear_intercept_cm": round(wb["intercept"], 2),
+ 331                  "rear_angle_deg": round(wb["angle_deg"], 2),
+ 332              }
+ 333              rows.append(rec)
+ 334              print(f"  gamma={gamma:.1f}, alpha={alpha:.4f} -> 
+   >  G(205)={rec['gain_205cm_dB']:5.2f}dB | R/F={rec['back_to_front_shadow_dB']:+5.2f}dB | 
+   >  SCR={rec['back_SCR_shadow_dB']:4.2f}dB | CNR={rec['back_CNR_shadow']:.2f} | rear 
+   >  y0={rec['rear_intercept_cm']:.2f}cm, ang={rec['rear_angle_deg']:+.2f}deg")
+ 335      pd.DataFrame(rows).to_csv(os.path.join(RES_DIR, "q2_gain_sensitivity.csv"), index=False)
+ 336      return rows
+ 339  def run_q3_shadow_analysis():
+ 340      print("\n[3/3] Quantifying Rear-Wall Electromagnetic Shadows in Problem 3.2 Metal Scene...")
+ 341      with np.load(os.path.join(RES_DIR, "q3_metal_vol.npz")) as v:
+ 342          vol_gain = v["vol_gain"]
+ 343          x, y, z = v["x"], v["y"], v["z"]
+ 344      mip_xy = np.max(vol_gain, axis=0)
+ 345      ym = (y >= 196.0) & (y <= 216.0)
+ 346      rear_prof_x = np.max(mip_xy[ym, :], axis=0)
+ 348      def mean_band(x0, x1):
+ 349          m = (x >= x0) & (x <= x1)
+ 350          return float(np.mean(rear_prof_x[m]))
+ 352      clear_left = mean_band(44.0, 82.0)
+ 353      behind_pillar = mean_band(22.0, 36.0)
+ 354      behind_shovel = mean_band(88.0, 108.0)
+ 355      atten_pillar_db = float(20.0 * np.log10((behind_pillar + 1e-12) / (clear_left + 1e-12)))
+ 356      atten_shovel_db = float(20.0 * np.log10((behind_shovel + 1e-12) / (clear_left + 1e-12)))
+ 357      shadow = {
+ 358          "unobstructed_x_cm": [44.0, 82.0],
+ 359          "pillar_shadow_x_cm": [22.0, 36.0],
+ 360          "shovel_shadow_x_cm": [88.0, 108.0],
+ 361          "pillar_shadow_drop_dB": round(atten_pillar_db, 2),
+ 362          "shovel_shadow_drop_dB": round(atten_shovel_db, 2),
+ 363      }
+ 364      print("  Shadow attenuation:", shadow)
+ 365      return shadow
+ 368  def main():
+ 369      row_stats, ablation = run_ablation_and_spatial_map()
+ 370      gain_sens = run_q2_gain_sensitivity()
+ 371      shadow = run_q3_shadow_analysis()
+ 372      out = {
+ 373          "row_phase_pattern": row_stats,
+ 374          "q1_ablation": ablation,
+ 375          "q2_gain_sensitivity": gain_sens,
+ 376          "q3_metal_shadow": shadow,
+ 377      }
+ 378      with open(os.path.join(RES_DIR, "extra_validation_summary.json"), "w", encoding="utf-8") as f:
+ 379          json.dump(out, f, indent=2)
+ 380      print("\nSaved extra_validation_summary.json successfully.")
+ 383  if __name__ == "__main__":
+ 384      main()
 \end{verbatim}
 \endgroup

@@ -336,7 +336,7 @@ def main():
         title="(a) Metal scene: gain-weighted scattering cloud",
         cbar_label="Normalized magnitude (dB)", azim_deg=-52.0, elev_deg=25.0, cmap="turbo", vmin=-14.0, vmax=0.0,
         annotations=[
-            {"xyz": tuple(c_pillar["centroid_xyz_cm"]), "text": f"Pillar ({c_pillar['centroid_xyz_cm'][0]:.1f},{c_pillar['centroid_xyz_cm'][1]:.1f},{c_pillar['centroid_xyz_cm'][2]:.1f})", "color": (210, 20, 20), "dx": -145, "dy": -38},
+            {"xyz": tuple(c_pillar["centroid_xyz_cm"]), "text": f"Pillar ({c_pillar['centroid_xyz_cm'][0]:.1f},{c_pillar['centroid_xyz_cm'][1]:.1f},{c_pillar['centroid_xyz_cm'][2]:.1f})", "color": (210, 20, 20), "dx": -88, "dy": -46},
             {"xyz": tuple(c_shovel["centroid_xyz_cm"]), "text": f"Shovel ({c_shovel['centroid_xyz_cm'][0]:.1f},{c_shovel['centroid_xyz_cm'][1]:.1f},{c_shovel['centroid_xyz_cm'][2]:.1f})", "color": (20, 130, 20), "dx": 14, "dy": -26},
         ]
     )
@@ -386,7 +386,7 @@ def main():
         title="(a) Foreground scattering cloud: oblique view",
         cbar_label="Normalized magnitude (dB)", azim_deg=-40.0, elev_deg=22.0, cmap="turbo", vmin=-12.0, vmax=0.0,
         annotations=[
-            {"xyz": tuple(c_pillar["centroid_xyz_cm"]), "text": f"Pillar ({c_pillar['centroid_xyz_cm'][0]:.1f},{c_pillar['centroid_xyz_cm'][1]:.1f},{c_pillar['centroid_xyz_cm'][2]:.1f})", "color": (210, 20, 20), "dx": -155, "dy": -30},
+            {"xyz": tuple(c_pillar["centroid_xyz_cm"]), "text": f"Pillar ({c_pillar['centroid_xyz_cm'][0]:.1f},{c_pillar['centroid_xyz_cm'][1]:.1f},{c_pillar['centroid_xyz_cm'][2]:.1f})", "color": (210, 20, 20), "dx": -88, "dy": -44},
             {"xyz": tuple(c_shovel["centroid_xyz_cm"]), "text": f"Shovel ({c_shovel['centroid_xyz_cm'][0]:.1f},{c_shovel['centroid_xyz_cm'][1]:.1f},{c_shovel['centroid_xyz_cm'][2]:.1f})", "color": (20, 130, 20), "dx": 16, "dy": -24},
         ]
     )
